@@ -1,7 +1,11 @@
 {
   "name": "ipas.fyi",
-  "identifier": "fyi.ipas.repo",
+  "subtitle": "Sideloaded apps from ipas.fyi",
+  "description": "A source for mirrored iOS apps.",
+  "iconURL": "https://ipas.fyi/favicon.ico",
   "website": "https://ipas.fyi",
+  "patreonURL": "",
+  "tintColor": "#6b5bff",
   "apps": [
     {
       "name": "Sideloaded X",

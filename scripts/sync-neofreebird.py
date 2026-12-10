@@ -85,6 +85,13 @@ def main():
 
     repo_path = pathlib.Path("repo.json")
     repo = json.loads(repo_path.read_text())
+    repo.pop("identifier", None)
+    repo.setdefault("subtitle", "Sideloaded apps from ipas.fyi")
+    repo.setdefault("description", "A source for mirrored iOS apps.")
+    repo.setdefault("iconURL", "https://ipas.fyi/favicon.ico")
+    repo.setdefault("website", "https://ipas.fyi")
+    repo.setdefault("patreonURL", "")
+    repo.setdefault("tintColor", "#6b5bff")
     new_apps = []
 
     with tempfile.TemporaryDirectory(prefix="ipas-fyi-") as temp_dir:

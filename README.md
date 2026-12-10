@@ -1,12 +1,12 @@
 # ipas.fyi
 
-Feather source and release sync tools.
+AltStore source and release sync tools.
 
-## Add this source to Feather
+## Add this source to AltStore
 
-[<img src="https://img.shields.io/badge/Add%20to-Feather-6b5bff?style=for-the-badge" alt="Add to Feather">](feather://source/https://raw.githubusercontent.com/VeryLongDelay/ipas.fyi/main/repo.json)
+[<img src="https://img.shields.io/badge/Add%20to-AltStore-007aff?style=for-the-badge" alt="Add to AltStore">](https://altstore.io/)
 
-On iPhone or iPad, tap **Add to Feather** to open the source in Feather. If the button does not open Feather, copy this catalog URL and add it from Feather's **Sources** tab:
+In AltStore, open **Browse**, tap **+**, and add this source URL:
 
 ```text
 https://raw.githubusercontent.com/VeryLongDelay/ipas.fyi/main/repo.json
