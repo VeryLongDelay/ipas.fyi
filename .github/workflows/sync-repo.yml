@@ -1,4 +1,4 @@
-name: Sync NeoFreeBird source
+name: Sync Repo Source
 
 on:
   schedule:
@@ -36,6 +36,9 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_SHA: ${{ github.sha }}
         run: uv run --locked python scripts/sync-neofreebird.py
+
+      - name: Merge Moe apps into repo.json
+        run: uv run --locked python scripts/sync-moe.py
 
       - name: Commit updated Feather catalog
         env:
