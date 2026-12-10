@@ -96,7 +96,7 @@ def main():
 
     repo_path = pathlib.Path("repo.json")
     repo = json.loads(repo_path.read_text())
-    repo.pop("identifier", None)
+    repo.setdefault("identifier", "fyi.ipas.repo")
     repo.setdefault("subtitle", "Sideloaded apps from ipas.fyi")
     repo.setdefault("description", "A source for mirrored iOS apps.")
     repo.setdefault("iconURL", "https://ipas.fyi/favicon.ico")
