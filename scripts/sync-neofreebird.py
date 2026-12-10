@@ -5,6 +5,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import plistlib
 import subprocess
 import tempfile
 import urllib.request
@@ -55,11 +56,31 @@ def ipa_metadata(path):
             name for name in ipa.namelist()
             if name.startswith("Payload/") and name.endswith(".app/Info.plist")
         )
-        import plistlib
-
         info = plistlib.loads(ipa.read(info_path))
     version = str(info.get("CFBundleShortVersionString") or info["CFBundleVersion"])
     return info["CFBundleIdentifier"], version
+
+
+def make_twitter_duplicate(source, destination):
+    """Copy the Twitter IPA, rename its app bundle, and change its bundle ID."""
+    with zipfile.ZipFile(source) as original:
+        app_prefix = next(
+            name.removesuffix("Info.plist")
+            for name in original.namelist()
+            if name.startswith("Payload/") and name.endswith(".app/Info.plist")
+        )
+        app_name = app_prefix.removeprefix("Payload/").removesuffix("/")
+        duplicate_name = app_name.removesuffix(".app") + "-duplicate.app"
+        duplicate_prefix = f"Payload/{duplicate_name}/"
+        with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as duplicate:
+            for item in original.infolist():
+                renamed = item.filename.replace(app_prefix, duplicate_prefix, 1) if item.filename.startswith(app_prefix) else item.filename
+                contents = original.read(item.filename)
+                if item.filename == f"{app_prefix}Info.plist":
+                    info = plistlib.loads(contents)
+                    info["CFBundleIdentifier"] = "com.atebits.tweetie"
+                    contents = plistlib.dumps(info, fmt=plistlib.FMT_XML, sort_keys=False)
+                duplicate.writestr(renamed, contents)
 
 
 def gh(*args):
@@ -113,11 +134,39 @@ def main():
             })
             downloaded.append(ipa_path)
 
+            if title == "Sideloaded Twitter":
+                duplicate_path = temp_path / "sideloaded-twitter-duplicate.ipa"
+                make_twitter_duplicate(ipa_path, duplicate_path)
+                duplicate_bundle_id, duplicate_version = ipa_metadata(duplicate_path)
+                if duplicate_bundle_id != "com.atebits.tweetie":
+                    raise RuntimeError(f"Duplicate IPA has unexpected bundle ID {duplicate_bundle_id}")
+                duplicate_title = "Sideloaded Twitter Duplicate"
+                new_apps.append({
+                    "name": duplicate_title,
+                    "bundleIdentifier": duplicate_bundle_id,
+                    "developerName": "NeoFreeBird",
+                    "subtitle": f"{duplicate_title} · NFB {release['tag_name']} · Twitter {duplicate_version}",
+                    "localizedDescription": f"{description}, with bundle identifier {duplicate_bundle_id}. NeoFreeBird release {release['tag_name']}; Twitter version {duplicate_version}.",
+                    "version": duplicate_version,
+                    "versionDate": version_date,
+                    "size": duplicate_path.stat().st_size,
+                    "versions": [{
+                        "version": duplicate_version,
+                        "date": published.isoformat().replace("+00:00", "Z"),
+                        "size": duplicate_path.stat().st_size,
+                        "downloadURL": "",
+                    }],
+                })
+                downloaded.append(duplicate_path)
+
         nfb_versions = "-".join(selected_release_tags)
         twitter_x_versions = "-".join(f"{title.removeprefix('Sideloaded ')}-{version}" for title, version in app_versions)
-        release_tag = f"neofreebird-{nfb_versions}-apps-{twitter_x_versions}"
+        release_tag = f"neofreebird-{nfb_versions}-apps-{twitter_x_versions}-twitter-duplicate"
         release_url = f"https://github.com/{TARGET}/releases/download/{release_tag}"
-        for entry, (filename, _, _, _, _) in zip(new_apps, selected, strict=True):
+        app_filenames = [filename for filename, *_ in selected]
+        twitter_index = next(i for i, (_, title, _, _, _) in enumerate(selected) if title == "Sideloaded Twitter")
+        app_filenames.insert(twitter_index + 1, "sideloaded-twitter-duplicate.ipa")
+        for entry, filename in zip(new_apps, app_filenames, strict=True):
             download_url = f"{release_url}/{filename}"
             entry["downloadURL"] = download_url
             entry["versions"][0]["downloadURL"] = download_url
