@@ -31,11 +31,13 @@ def get_json(url):
 
 
 def select_asset(releases, expected_name):
+    asset_name_fragment = expected_name.casefold().removesuffix(".ipa")
     for release in releases:
         if release.get("draft") or release.get("prerelease"):
             continue
         for asset in release.get("assets", []):
-            if asset["name"].casefold() == expected_name.casefold():
+            asset_name = asset["name"].casefold()
+            if asset_name_fragment in asset_name and asset_name.endswith(".ipa"):
                 return release, asset
     raise RuntimeError(f"No published release contains {expected_name}")
 
@@ -67,7 +69,10 @@ def gh(*args):
 def main():
     releases = get_json(API)
     selected = [(name, title, description, *select_asset(releases, name)) for name, title, description in APPS]
-    release_tag = "neofreebird-" + "-".join(release["tag_name"] for _, _, _, release, _ in selected)
+    selected_release_tags = list(dict.fromkeys(
+        release["tag_name"] for _, _, _, release, _ in selected
+    ))
+    release_tag = "neofreebird-" + "-".join(selected_release_tags)
     release_url = f"https://github.com/{TARGET}/releases/download/{release_tag}"
 
     latest_release = max(
