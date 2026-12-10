@@ -1,4 +1,4 @@
-name: Keep repository active
+name: Record gh actions heartbeat
 
 on:
   schedule:
