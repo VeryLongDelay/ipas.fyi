@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#F4F0E8"/>
+
+  <!-- Beer glass: amber body, foam cap, and a clean handle silhouette. -->
+  <path d="M188 307h388l-42 430c-4 40-35 70-75 70H305c-40 0-71-30-75-70l-42-430Z" fill="#E6A83B"/>
+  <path d="M576 371h59c61 0 105 49 99 110l-14 143c-6 56-49 96-104 96h-51l10-101h41c13 0 23-9 24-22l14-132c1-13-8-22-21-22h-64l7-72Z" fill="#E6A83B"/>
+  <path d="M188 307h388l-5 55H193l-5-55Z" fill="#C98925"/>
+  <path d="M184 298c-8-33 15-60 45-60 5-36 43-55 74-36 22-34 73-34 95 0 31-20 69 0 74 36 31 0 54 27 46 60l-2 9H186l-2-9Z" fill="#FFFDF8"/>
+
+  <!-- IPA package: white carton with an apple silhouette and a leaf. -->
+  <path d="m516 582 232-102 214 97-233 109-213-104Z" fill="#FFFFFF"/>
+  <path d="m516 582 213 104v244L516 817V582Z" fill="#E5E0D6"/>
+  <path d="m729 686 233-109v241L729 930V686Z" fill="#D3CCBF"/>
+  <path d="m516 582 232-102 214 97-233 109-213-104Z" fill="#FFFDF8"/>
+
+  <!-- Simple, recognizable bitten apple silhouette with a separate leaf. -->
+  <path d="M708 596c-11-15-28-22-46-22-34 0-56 27-56 64 0 53 34 103 67 103 11 0 19-6 29-6s18 6 29 6c33 0 67-50 67-103 0-37-22-64-56-64-17 0-33 7-34 22-1-15-16-22-33-22Z" fill="#5546D7"/>
+  <circle cx="793" cy="626" r="25" fill="#FFFDF8"/>
+  <path d="M714 558c2-25 21-42 48-43-2 25-20 41-48 43Z" fill="#5546D7"/>
+</svg>

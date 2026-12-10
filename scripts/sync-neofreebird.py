@@ -61,6 +61,44 @@ def ipa_metadata(path):
     return info["CFBundleIdentifier"], version
 
 
+def extract_app_icon(path, destination):
+    """Extract the largest PNG app icon referenced by the IPA's Info.plist."""
+    with zipfile.ZipFile(path) as ipa:
+        app_info_path = next(
+            name for name in ipa.namelist()
+            if name.startswith("Payload/") and name.endswith(".app/Info.plist")
+        )
+        info = plistlib.loads(ipa.read(app_info_path))
+        app_prefix = app_info_path.removesuffix("Info.plist")
+        declared_names = []
+        icons = info.get("CFBundleIcons", {}).get("CFBundlePrimaryIcon", {})
+        declared_names.extend(icons.get("CFBundleIconFiles", []))
+        declared_names.extend(info.get("CFBundleIconFiles", []))
+
+        candidates = []
+        for item in ipa.infolist():
+            name = item.filename
+            if not name.startswith(app_prefix) or not name.lower().endswith(".png"):
+                continue
+            basename = pathlib.PurePosixPath(name).name
+            stem = basename.removesuffix(".png")
+            declared = any(stem == icon or stem.startswith(f"{icon}@") for icon in declared_names)
+            data = ipa.read(item)
+            if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
+                continue
+            width = int.from_bytes(data[16:20], "big")
+            height = int.from_bytes(data[20:24], "big")
+            # Prefer the app icon declared in Info.plist, while retaining a fallback
+            # for packages that only include an asset catalog's loose PNGs.
+            score = (int(declared), width * height)
+            candidates.append((score, data))
+
+        if not candidates:
+            raise RuntimeError(f"No PNG app icon found in {path.name}")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(max(candidates, key=lambda candidate: candidate[0])[1])
+
+
 def make_twitter_duplicate(source, destination):
     """Copy the Twitter IPA, rename its app bundle, and change its bundle ID."""
     with zipfile.ZipFile(source) as original:
@@ -99,7 +137,8 @@ def main():
     repo.setdefault("identifier", "fyi.ipas.repo")
     repo.setdefault("subtitle", "Sideloaded apps from ipas.fyi")
     repo.setdefault("description", "A source for mirrored iOS apps.")
-    repo.setdefault("iconURL", "https://ipas.fyi/favicon.ico")
+    icon_base_url = f"https://raw.githubusercontent.com/{TARGET}/main/icons"
+    repo["iconURL"] = f"{icon_base_url}/source.png"
     repo.setdefault("website", "https://ipas.fyi")
     repo.setdefault("patreonURL", "")
     repo.setdefault("tintColor", "#6b5bff")
@@ -110,10 +149,14 @@ def main():
         downloaded = []
         app_versions = []
         mirrored_filenames = []
+        icon_urls = {}
         for filename, title, description, release, asset in selected:
             source_path = temp_path / filename
             download(asset["browser_download_url"], source_path)
             bundle_id, version = ipa_metadata(source_path)
+            icon_filename = filename.removesuffix(".ipa") + ".png"
+            extract_app_icon(source_path, pathlib.Path("icons") / icon_filename)
+            icon_urls[title] = f"{icon_base_url}/{icon_filename}"
             safe_nfb_version = release["tag_name"].removeprefix("v")
             safe_app_version = version.replace("/", "-")
             mirrored_filename = f"{filename.removesuffix('.ipa')}-nfb-{safe_nfb_version}-app-{safe_app_version}.ipa"
@@ -127,7 +170,7 @@ def main():
                 "name": title,
                 "bundleIdentifier": bundle_id,
                 "developerName": "NeoFreeBird",
-                "iconURL": "https://ipas.fyi/favicon.ico",
+                "iconURL": icon_urls[title],
                 "subtitle": f"{title} · NFB {release['tag_name']} · {title.removeprefix('Sideloaded ')} {version}",
                 "localizedDescription": f"{description}. NeoFreeBird release {release['tag_name']}; {title.removeprefix('Sideloaded ')} version {version}.",
                 "version": version,
@@ -154,7 +197,7 @@ def main():
                     "name": duplicate_title,
                     "bundleIdentifier": duplicate_bundle_id,
                     "developerName": "NeoFreeBird",
-                    "iconURL": "https://ipas.fyi/favicon.ico",
+                    "iconURL": icon_urls[title],
                     "subtitle": f"{duplicate_title} · NFB {release['tag_name']} · Twitter {duplicate_version}",
                     "localizedDescription": f"{description}, with bundle identifier {duplicate_bundle_id}. NeoFreeBird release {release['tag_name']}; Twitter version {duplicate_version}.",
                     "version": duplicate_version,
