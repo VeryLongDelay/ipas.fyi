@@ -109,10 +109,17 @@ def main():
         temp_path = pathlib.Path(temp_dir)
         downloaded = []
         app_versions = []
+        mirrored_filenames = []
         for filename, title, description, release, asset in selected:
-            ipa_path = temp_path / filename
-            download(asset["browser_download_url"], ipa_path)
-            bundle_id, version = ipa_metadata(ipa_path)
+            source_path = temp_path / filename
+            download(asset["browser_download_url"], source_path)
+            bundle_id, version = ipa_metadata(source_path)
+            safe_nfb_version = release["tag_name"].removeprefix("v")
+            safe_app_version = version.replace("/", "-")
+            mirrored_filename = f"{filename.removesuffix('.ipa')}-nfb-{safe_nfb_version}-app-{safe_app_version}.ipa"
+            ipa_path = temp_path / mirrored_filename
+            source_path.replace(ipa_path)
+            mirrored_filenames.append(mirrored_filename)
             app_versions.append((title, version))
             published = dt.datetime.fromisoformat(release["published_at"].replace("Z", "+00:00"))
             version_date = published.date().isoformat()
@@ -135,7 +142,8 @@ def main():
             downloaded.append(ipa_path)
 
             if title == "Sideloaded Twitter":
-                duplicate_path = temp_path / "sideloaded-twitter-duplicate.ipa"
+                duplicate_filename = f"sideloaded-twitter-duplicate-nfb-{safe_nfb_version}-app-{safe_app_version}.ipa"
+                duplicate_path = temp_path / duplicate_filename
                 make_twitter_duplicate(ipa_path, duplicate_path)
                 duplicate_bundle_id, duplicate_version = ipa_metadata(duplicate_path)
                 if duplicate_bundle_id != "com.atebits.tweetie":
@@ -158,15 +166,13 @@ def main():
                     }],
                 })
                 downloaded.append(duplicate_path)
+                mirrored_filenames.append(duplicate_filename)
 
         nfb_versions = "-".join(selected_release_tags)
         twitter_x_versions = "-".join(f"{title.removeprefix('Sideloaded ')}-{version}" for title, version in app_versions)
         release_tag = f"neofreebird-{nfb_versions}-apps-{twitter_x_versions}-twitter-duplicate"
         release_url = f"https://github.com/{TARGET}/releases/download/{release_tag}"
-        app_filenames = [filename for filename, *_ in selected]
-        twitter_index = next(i for i, (_, title, _, _, _) in enumerate(selected) if title == "Sideloaded Twitter")
-        app_filenames.insert(twitter_index + 1, "sideloaded-twitter-duplicate.ipa")
-        for entry, filename in zip(new_apps, app_filenames, strict=True):
+        for entry, filename in zip(new_apps, mirrored_filenames, strict=True):
             download_url = f"{release_url}/{filename}"
             entry["downloadURL"] = download_url
             entry["versions"][0]["downloadURL"] = download_url
