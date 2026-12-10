@@ -4,7 +4,7 @@ AltStore source and release sync tools.
 
 ## Add this source to AltStore
 
-[<img src="https://img.shields.io/badge/Add%20to-AltStore-007aff?style=for-the-badge" alt="Add to AltStore">](https://altstore.io/)
+[<img src="https://img.shields.io/badge/Add%20to-AltStore-007aff?style=for-the-badge" alt="Add to AltStore">](altstore://source?url=https%3A%2F%2Fraw.githubusercontent.com%2FVeryLongDelay%2Fipas.fyi%2Fmain%2Frepo.json)
 
 In AltStore, open **Browse**, tap **+**, and add this source URL:
 

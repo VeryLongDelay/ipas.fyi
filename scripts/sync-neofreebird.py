@@ -72,16 +72,6 @@ def main():
     selected_release_tags = list(dict.fromkeys(
         release["tag_name"] for _, _, _, release, _ in selected
     ))
-    release_tag = "neofreebird-" + "-".join(selected_release_tags)
-    release_url = f"https://github.com/{TARGET}/releases/download/{release_tag}"
-
-    latest_release = max(
-        (release for _, _, _, release, _ in selected),
-        key=lambda release: release["published_at"],
-    )
-    if output_path := os.environ.get("GITHUB_OUTPUT"):
-        with open(output_path, "a", encoding="utf-8") as output:
-            output.write(f"latest_release_tag={latest_release['tag_name']}\n")
 
     repo_path = pathlib.Path("repo.json")
     repo = json.loads(repo_path.read_text())
@@ -97,31 +87,48 @@ def main():
     with tempfile.TemporaryDirectory(prefix="ipas-fyi-") as temp_dir:
         temp_path = pathlib.Path(temp_dir)
         downloaded = []
+        app_versions = []
         for filename, title, description, release, asset in selected:
             ipa_path = temp_path / filename
             download(asset["browser_download_url"], ipa_path)
             bundle_id, version = ipa_metadata(ipa_path)
+            app_versions.append((title, version))
             published = dt.datetime.fromisoformat(release["published_at"].replace("Z", "+00:00"))
             version_date = published.date().isoformat()
-            download_url = f"{release_url}/{filename}"
             new_apps.append({
                 "name": title,
                 "bundleIdentifier": bundle_id,
                 "developerName": "NeoFreeBird",
-                "subtitle": title,
-                "localizedDescription": description,
+                "subtitle": f"{title} · NFB {release['tag_name']} · {title.removeprefix('Sideloaded ')} {version}",
+                "localizedDescription": f"{description}. NeoFreeBird release {release['tag_name']}; {title.removeprefix('Sideloaded ')} version {version}.",
                 "version": version,
                 "versionDate": version_date,
                 "size": asset["size"],
-                "downloadURL": download_url,
                 "versions": [{
                     "version": version,
                     "date": published.isoformat().replace("+00:00", "Z"),
                     "size": asset["size"],
-                    "downloadURL": download_url,
+                    "downloadURL": asset["browser_download_url"],
                 }],
             })
             downloaded.append(ipa_path)
+
+        nfb_versions = "-".join(selected_release_tags)
+        twitter_x_versions = "-".join(f"{title.removeprefix('Sideloaded ')}-{version}" for title, version in app_versions)
+        release_tag = f"neofreebird-{nfb_versions}-apps-{twitter_x_versions}"
+        release_url = f"https://github.com/{TARGET}/releases/download/{release_tag}"
+        for entry, (filename, _, _, _, _) in zip(new_apps, selected, strict=True):
+            download_url = f"{release_url}/{filename}"
+            entry["downloadURL"] = download_url
+            entry["versions"][0]["downloadURL"] = download_url
+
+        latest_release = max(
+            (release for _, _, _, release, _ in selected),
+            key=lambda release: release["published_at"],
+        )
+        if output_path := os.environ.get("GITHUB_OUTPUT"):
+            with open(output_path, "a", encoding="utf-8") as output:
+                output.write(f"latest_release_tag={latest_release['tag_name']}\n")
 
         existing = subprocess.run(
             ["gh", "release", "view", release_tag, "--repo", TARGET],
@@ -129,9 +136,16 @@ def main():
             stderr=subprocess.DEVNULL,
         ).returncode == 0
         if not existing:
-            notes = "Mirrored from https://github.com/NeoFreeBird/app/releases."
+            version_summary = "; ".join(
+                f"{title}: NFB {release['tag_name']}, app {version}"
+                for (title, version), (_, _, _, release, _) in zip(app_versions, selected, strict=True)
+            )
+            notes = f"Mirrored from https://github.com/NeoFreeBird/app/releases.\n\n{version_summary}"
             gh("release", "create", release_tag, "--repo", TARGET, "--target", TARGET_SHA,
-               "--title", "NeoFreeBird " + " / ".join(release["tag_name"] for _, _, _, release, _ in selected),
+               "--title", "NeoFreeBird " + " / ".join(
+                   f"{release['tag_name']} ({title} {version})"
+                   for (title, version), (_, _, _, release, _) in zip(app_versions, selected, strict=True)
+               ),
                "--notes", notes, *(str(path) for path in downloaded))
 
     repo["apps"] = new_apps
