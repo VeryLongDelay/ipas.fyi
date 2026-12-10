@@ -67,6 +67,59 @@
         }
       ],
       "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2-apps-X-12.51-Twitter-12.51-twitter-duplicate/sideloaded-twitter-duplicate-nfb-7.4.2-app-12.51.ipa"
+    },
+    {
+      "name": "MoeReddit",
+      "bundleIdentifier": "com.reddit.Reddit",
+      "developerName": "Moe Apps",
+      "iconURL": "https://raw.githubusercontent.com/MountainofPenguin/moe-altstore/main/icons/moereddit.png",
+      "subtitle": "Reddit client, MoeReddit build",
+      "localizedDescription": "Hold down with 3 fingers to open moemod menu",
+      "version": "2026.45.1 (4.7.1)",
+      "versionDate": "2026-11-11",
+      "size": 144354917,
+      "versions": [
+        {
+          "date": "2026-11-11",
+          "downloadURL": "https://github.com/MountainofPenguin/moe-altstore/releases/download/moereddit-2026.45.1/moereddit.ipa",
+          "localizedDescription": "Hold down with 3 fingers to open moemod menu",
+          "minOSVersion": "16.0",
+          "size": 144354917,
+          "version": "2026.45.1 (4.7.1)"
+        },
+        {
+          "date": "2026-11-11",
+          "downloadURL": "https://github.com/MountainofPenguin/moe-altstore/releases/download/moereddit-2026.45.0/moereddit.ipa",
+          "localizedDescription": "Hold down with 3 fingers to open moemod menu",
+          "minOSVersion": "16.0",
+          "size": 144323747,
+          "version": "2026.45.0 (4.7.1)"
+        },
+        {
+          "date": "2026-11-06",
+          "downloadURL": "https://github.com/MountainofPenguin/moe-altstore/releases/download/moereddit-2026.44.1/moereddit.ipa",
+          "localizedDescription": "Hold down with 3 fingers to open moemod menu",
+          "minOSVersion": "16.0",
+          "size": 150028516,
+          "version": "2026.44.1 (4.6.1)"
+        },
+        {
+          "date": "2026-11-03",
+          "downloadURL": "https://github.com/MountainofPenguin/moe-altstore/releases/download/moereddit-2026.44.0/moereddit.ipa",
+          "localizedDescription": "Hold down with 3 fingers to open moemod menu",
+          "minOSVersion": "16.0",
+          "size": 150029206,
+          "version": "2026.44.0 (4.6.1)"
+        },
+        {
+          "date": "2026-10-27",
+          "downloadURL": "https://github.com/MountainofPenguin/moe-altstore/releases/download/moereddit-2026.43.0/moereddit.ipa",
+          "localizedDescription": "Hold down with 3 fingers to open moemod menu",
+          "minOSVersion": "16.0",
+          "size": 147922261,
+          "version": "2026.43.0 (4.6.1)"
+        }
+      ]
     }
   ]
 }

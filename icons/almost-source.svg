@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1880f9" />
+      <stop offset="100%" stop-color="#157df4" />
+    </linearGradient>
+    
+    
+    <linearGradient id="beerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdf3cf" />
+      <stop offset="5%" stop-color="#f8cf52" />
+      <stop offset="15%" stop-color="#f5b828" />
+      <stop offset="65%" stop-color="#f2ae25" />
+      <stop offset="90%" stop-color="#ea961a" />
+      <stop offset="100%" stop-color="#e38c14" />
+    </linearGradient>
+
+    
+    <linearGradient id="foamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="65%" stop-color="#fbfaf6" />
+      <stop offset="92%" stop-color="#eedfbe" />
+      <stop offset="100%" stop-color="#e2cf9f" />
+    </linearGradient>
+
+    
+    <linearGradient id="glassBaseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#e4edf4" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#d4e3ee" stop-opacity="0.9" />
+    </linearGradient>
+
+    
+    <linearGradient id="glassLeftHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5" />
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    
+    <linearGradient id="glassRightHighlight" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4" />
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="1024" height="1024" fill="#ffffff" />
+
+  
+  <rect x="56" y="57" width="912" height="910" rx="205" ry="205" fill="url(#bgGrad)" />
+
+  
+  <g id="pint-glass">
+    
+    <path d="M 330 286 
+             C 318 360, 310 420, 314 450 
+             C 320 500, 345 680, 362 825 
+             C 364 845, 368 860, 372 865 
+             C 390 873, 512 875, 652 865 
+             C 656 860, 660 845, 662 825 
+             C 679 680, 704 500, 710 450 
+             C 714 420, 706 360, 694 286 
+             Z" fill="#153359" />
+
+    
+    <path d="M 364 810 
+             C 366 822, 368 838, 372 846 
+             C 382 856, 512 862, 652 846 
+             C 656 838, 658 822, 660 810 
+             C 655 820, 642 830, 615 835 
+             C 550 842, 474 842, 409 835 
+             C 382 830, 369 820, 364 810 
+             Z" fill="url(#glassBaseGrad)" />
+
+    
+    <path d="M 326 286 
+             C 324 350, 316 415, 319 448 
+             C 323 488, 347 665, 364 808 
+             C 370 828, 512 834, 660 808 
+             C 677 665, 701 488, 705 448 
+             C 708 415, 700 350, 698 286 
+             Z" fill="url(#beerGrad)" />
+
+    
+    <path d="M 326 286 
+             Q 512 284, 698 286 
+             C 697 296, 695 304, 694 312 
+             C 600 310, 424 310, 330 312 
+             C 329 304, 327 296, 326 286 Z" fill="#fdf5d6" opacity="0.9" />
+
+    
+    
+    <path d="M 326 286 
+             C 324 350, 316 415, 319 448 
+             C 323 488, 347 665, 364 808 
+             C 368 808, 374 740, 372 660 
+             C 368 500, 344 380, 346 286 Z" fill="url(#glassLeftHighlight)" />
+
+    
+    <path d="M 698 286 
+             C 700 350, 708 415, 705 448 
+             C 701 488, 677 665, 660 808 
+             C 656 808, 650 740, 652 660 
+             C 656 500, 680 380, 678 286 Z" fill="url(#glassRightHighlight)" />
+
+    
+    <circle cx="360" cy="360" r="5" fill="#ffffff" opacity="0.6" />
+    <circle cx="355" cy="415" r="4" fill="#ffffff" opacity="0.5" />
+    <circle cx="370" cy="460" r="5" fill="#ffffff" opacity="0.5" />
+    <circle cx="365" cy="540" r="4.5" fill="#ffffff" opacity="0.4" />
+    <circle cx="380" cy="620" r="3.5" fill="#ffffff" opacity="0.4" />
+    <circle cx="395" cy="710" r="5" fill="#ffffff" opacity="0.5" />
+    <circle cx="415" cy="780" r="4" fill="#ffffff" opacity="0.5" />
+    <circle cx="430" cy="390" r="5" fill="#ffffff" opacity="0.6" />
+    <circle cx="410" cy="580" r="3.5" fill="#ffffff" opacity="0.4" />
+    <circle cx="425" cy="670" r="4" fill="#ffffff" opacity="0.5" />
+    
+    <circle cx="660" cy="370" r="4.5" fill="#ffffff" opacity="0.5" />
+    <circle cx="670" cy="425" r="5" fill="#ffffff" opacity="0.6" />
+    <circle cx="655" cy="475" r="4" fill="#ffffff" opacity="0.4" />
+    <circle cx="662" cy="560" r="4.5" fill="#ffffff" opacity="0.5" />
+    <circle cx="650" cy="630" r="3.5" fill="#ffffff" opacity="0.4" />
+    <circle cx="630" cy="710" r="5" fill="#ffffff" opacity="0.5" />
+    <circle cx="610" cy="785" r="4" fill="#ffffff" opacity="0.4" />
+    <circle cx="600" cy="395" r="4" fill="#ffffff" opacity="0.5" />
+    <circle cx="615" cy="590" r="3.5" fill="#ffffff" opacity="0.4" />
+    <circle cx="585" cy="660" r="4.5" fill="#ffffff" opacity="0.5" />
+
+    
+    <circle cx="512" cy="350" r="4" fill="#ffffff" opacity="0.4" />
+    <circle cx="490" cy="430" r="3" fill="#ffffff" opacity="0.4" />
+    <circle cx="530" cy="480" r="4.5" fill="#ffffff" opacity="0.5" />
+    <circle cx="480" cy="550" r="3.5" fill="#ffffff" opacity="0.4" />
+    <circle cx="545" cy="610" r="4" fill="#ffffff" opacity="0.5" />
+    <circle cx="500" cy="680" r="3.5" fill="#ffffff" opacity="0.4" />
+    <circle cx="525" cy="740" r="4" fill="#ffffff" opacity="0.4" />
+
+    
+    <path d="M 312 284 
+             C 324 286, 345 284, 370 292 
+             C 385 296, 395 298, 410 292 
+             C 425 286, 440 286, 455 292 
+             C 470 296, 480 298, 495 292 
+             C 510 286, 525 286, 540 292 
+             C 555 298, 565 298, 580 292 
+             C 595 286, 610 286, 625 292 
+             C 640 296, 650 298, 665 292 
+             C 680 286, 695 286, 712 284 
+             C 714 290, 710 300, 696 304 
+             C 670 306, 655 304, 640 302 
+             C 615 298, 595 302, 570 305 
+             C 545 306, 525 304, 512 303 
+             C 499 304, 479 306, 454 305 
+             C 429 302, 409 298, 384 302 
+             C 369 304, 354 306, 328 304 
+             C 314 300, 310 290, 312 284 Z" fill="#153359" opacity="0.8" />
+
+    
+    <path d="M 325 286 
+             C 315 272, 310 252, 315 235 
+             C 320 220, 335 210, 345 200 
+             C 350 180, 365 150, 395 145 
+             C 415 142, 435 152, 445 165 
+             C 455 152, 475 140, 505 142 
+             C 525 143, 545 150, 565 145 
+             C 595 140, 620 155, 635 170 
+             C 655 160, 675 175, 685 195 
+             C 695 210, 700 225, 702 245 
+             C 705 265, 695 280, 698 286 
+             Z" fill="#ebdcb5" />
+
+    
+    <path d="M 324 275 
+             C 314 260, 311 240, 316 225 
+             C 320 212, 332 205, 342 196 
+             C 348 178, 362 148, 390 144 
+             C 410 141, 428 150, 438 162 
+             C 448 150, 468 138, 498 140 
+             C 518 141, 538 147, 558 142 
+             C 588 137, 612 150, 628 165 
+             C 648 156, 668 170, 678 188 
+             C 688 202, 694 218, 696 235 
+             C 698 255, 690 270, 694 275 
+             C 680 272, 665 276, 650 282 
+             C 635 288, 620 292, 605 286 
+             C 590 280, 575 284, 560 288 
+             C 545 292, 530 290, 515 284 
+             C 500 278, 485 282, 470 286 
+             C 455 290, 440 286, 425 282 
+             C 410 278, 395 282, 380 286 
+             C 365 290, 350 286, 335 280 
+             C 330 278, 326 276, 324 275 Z" fill="url(#foamGrad)" />
+
+    
+    <path d="M 345 196 C 362 180, 385 160, 410 165 C 430 170, 445 185, 438 200 C 430 210, 415 215, 395 210 C 375 205, 355 200, 345 196 Z" fill="#ffffff" opacity="0.6" />
+    <path d="M 450 160 C 470 148, 495 148, 515 162 C 525 170, 530 185, 520 195 C 505 205, 485 200, 465 190 C 450 180, 445 170, 450 160 Z" fill="#ffffff" opacity="0.6" />
+    <path d="M 545 155 C 565 148, 590 152, 605 168 C 615 178, 618 192, 608 202 C 592 212, 572 208, 555 195 C 542 185, 538 170, 545 155 Z" fill="#ffffff" opacity="0.6" />
+
+    
+    <circle cx="375" cy="180" r="7" fill="#ffffff" opacity="0.8" />
+    <circle cx="395" cy="195" r="5" fill="#ffffff" opacity="0.7" />
+    <circle cx="420" cy="175" r="6" fill="#ffffff" opacity="0.8" />
+    <circle cx="440" cy="205" r="4" fill="#ffffff" opacity="0.7" />
+    <circle cx="475" cy="165" r="8" fill="#ffffff" opacity="0.8" />
+    <circle cx="510" cy="185" r="6" fill="#ffffff" opacity="0.7" />
+    <circle cx="535" cy="165" r="7" fill="#ffffff" opacity="0.8" />
+    <circle cx="570" cy="175" r="8" fill="#ffffff" opacity="0.8" />
+    <circle cx="595" cy="195" r="5" fill="#ffffff" opacity="0.7" />
+    <circle cx="625" cy="185" r="7" fill="#ffffff" opacity="0.8" />
+    <circle cx="650" cy="210" r="6" fill="#ffffff" opacity="0.7" />
+    <circle cx="345" cy="230" r="5" fill="#ffffff" opacity="0.7" />
+    <circle cx="675" cy="235" r="5" fill="#ffffff" opacity="0.7" />
+
+    
+    <path d="M 320 286 
+             C 310 268, 308 245, 314 225 
+             C 318 210, 332 200, 342 190 
+             C 346 172, 360 144, 390 140 
+             C 412 137, 432 148, 442 160 
+             C 452 146, 472 135, 502 137 
+             C 522 138, 542 144, 562 139 
+             C 594 134, 618 147, 634 163 
+             C 654 153, 676 168, 686 188 
+             C 696 202, 702 220, 704 238 
+             C 706 260, 698 276, 702 286" fill="none" stroke="#153359" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M 320 286 
+             C 314 360, 306 418, 310 448 
+             C 316 496, 340 675, 358 820 
+             C 360 838, 364 854, 368 858 
+             C 385 867, 512 870, 652 858 
+             C 656 854, 660 838, 662 820 
+             C 679 675, 704 496, 710 448 
+             C 714 418, 706 360, 700 286" fill="none" stroke="#153359" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+          
+    
+    <path d="M 364 820 C 375 832, 512 838, 656 820" fill="none" stroke="#153359" stroke-width="8" stroke-linecap="round" />
+  </g>
+</svg>

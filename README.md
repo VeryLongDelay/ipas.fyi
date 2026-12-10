@@ -21,4 +21,4 @@ uv sync --locked
 uv run --locked python scripts/sync-neofreebird.py
 ```
 
-The sync script publishes the latest NeoFreeBird IPAs to this repository's GitHub Releases and updates `repo.json`. It needs `GITHUB_REPOSITORY`, `GITHUB_SHA`, and `GH_TOKEN` to be set, plus the GitHub CLI (`gh`) installed and authenticated. GitHub Actions provides these automatically.
+The sync workflow publishes the latest NeoFreeBird IPAs to this repository's GitHub Releases, updates `repo.json`, and merges the current app catalog from [Moe AltStore](https://github.com/MountainofPenguin/moe-altstore). Moe's app entries keep their upstream IPA and icon URLs. The NeoFreeBird sync script needs `GITHUB_REPOSITORY`, `GITHUB_SHA`, and `GH_TOKEN` to be set, plus the GitHub CLI (`gh`) installed and authenticated. GitHub Actions provides these automatically.
