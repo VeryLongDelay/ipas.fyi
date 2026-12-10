@@ -2,5 +2,44 @@
   "name": "ipas.fyi",
   "identifier": "fyi.ipas.repo",
   "website": "https://ipas.fyi",
-  "apps": []
+  "apps": [
+    {
+      "name": "Sideloaded X",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "developerName": "NeoFreeBird",
+      "subtitle": "Sideloaded X",
+      "localizedDescription": "Sideloaded X for iOS",
+      "version": "12.51",
+      "versionDate": "2026-12-10",
+      "size": 268423146,
+      "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2/sideloaded-x.ipa",
+      "versions": [
+        {
+          "version": "12.51",
+          "date": "2026-12-10T22:04:15Z",
+          "size": 268423146,
+          "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2/sideloaded-x.ipa"
+        }
+      ]
+    },
+    {
+      "name": "Sideloaded Twitter",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "developerName": "NeoFreeBird",
+      "subtitle": "Sideloaded Twitter",
+      "localizedDescription": "Sideloaded Twitter for iOS",
+      "version": "12.51",
+      "versionDate": "2026-12-10",
+      "size": 295337284,
+      "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2/sideloaded-twitter.ipa",
+      "versions": [
+        {
+          "version": "12.51",
+          "date": "2026-12-10T22:04:15Z",
+          "size": 295337284,
+          "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2/sideloaded-twitter.ipa"
+        }
+      ]
+    }
+  ]
 }
