@@ -1,0 +1,62 @@
+name: Sync NeoFreeBird source
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-neofreebird
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Set up locked Python environment
+        run: uv sync --locked
+
+      - name: Mirror IPAs and update repo.json
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: uv run --locked python scripts/sync-neofreebird.py
+
+      - name: Commit updated Feather catalog
+        env:
+          UPSTREAM_RELEASE_TAG: ${{ steps.sync.outputs.latest_release_tag }}
+        run: |
+          if git diff --quiet -- repo.json; then
+            echo "repo.json is already current"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo.json
+          git commit -m "Update NeoFreeBird app catalog"
+          git push
+
+          if [ -n "$UPSTREAM_RELEASE_TAG" ]; then
+            if git show-ref --verify --quiet "refs/tags/$UPSTREAM_RELEASE_TAG"; then
+              echo "Tag $UPSTREAM_RELEASE_TAG already exists; leaving it unchanged"
+            else
+              git tag "$UPSTREAM_RELEASE_TAG"
+              git push origin "$UPSTREAM_RELEASE_TAG"
+            fi
+          fi

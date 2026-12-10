@@ -1,0 +1,19 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: trufflehog
+        name: TruffleHog
+        description: Detect secrets in your data.
+        entry: trufflehog git file://.
+        args:
+          - --no-update
+          - --exclude-paths=.trufflehogignore
+          - --fail
+        language: system
+        pass_filenames: false
+        stages: ["pre-commit", "pre-push"]

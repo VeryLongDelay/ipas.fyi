@@ -1,0 +1,9 @@
+[project]
+name = "ipas-fyi"
+version = "0.1.0"
+description = "Release sync tools for the ipas.fyi Feather source"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
