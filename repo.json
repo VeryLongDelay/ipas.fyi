@@ -16,15 +16,15 @@
       "version": "12.51",
       "versionDate": "2026-12-10",
       "size": 268423146,
-      "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2/sideloaded-x.ipa",
       "versions": [
         {
           "version": "12.51",
           "date": "2026-12-10T22:04:15Z",
           "size": 268423146,
-          "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2/sideloaded-x.ipa"
+          "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2-apps-X-12.51-Twitter-12.51-twitter-duplicate/sideloaded-x.ipa"
         }
-      ]
+      ],
+      "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2-apps-X-12.51-Twitter-12.51-twitter-duplicate/sideloaded-x.ipa"
     },
     {
       "name": "Sideloaded Twitter",
@@ -35,15 +35,34 @@
       "version": "12.51",
       "versionDate": "2026-12-10",
       "size": 295337284,
-      "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2/sideloaded-twitter.ipa",
       "versions": [
         {
           "version": "12.51",
           "date": "2026-12-10T22:04:15Z",
           "size": 295337284,
-          "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2/sideloaded-twitter.ipa"
+          "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2-apps-X-12.51-Twitter-12.51-twitter-duplicate/sideloaded-twitter.ipa"
         }
-      ]
+      ],
+      "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2-apps-X-12.51-Twitter-12.51-twitter-duplicate/sideloaded-twitter.ipa"
+    },
+    {
+      "name": "Sideloaded Twitter Duplicate",
+      "bundleIdentifier": "com.atebits.tweetie",
+      "developerName": "NeoFreeBird",
+      "subtitle": "Sideloaded Twitter Duplicate · NFB v7.4.2 · Twitter 12.51",
+      "localizedDescription": "Sideloaded Twitter for iOS, with bundle identifier com.atebits.tweetie. NeoFreeBird release v7.4.2; Twitter version 12.51.",
+      "version": "12.51",
+      "versionDate": "2026-12-10",
+      "size": 294776005,
+      "versions": [
+        {
+          "version": "12.51",
+          "date": "2026-12-10T22:04:15Z",
+          "size": 294776005,
+          "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2-apps-X-12.51-Twitter-12.51-twitter-duplicate/sideloaded-twitter-duplicate.ipa"
+        }
+      ],
+      "downloadURL": "https://github.com/VeryLongDelay/ipas.fyi/releases/download/neofreebird-v7.4.2-apps-X-12.51-Twitter-12.51-twitter-duplicate/sideloaded-twitter-duplicate.ipa"
     }
   ]
 }
