@@ -1,17 +1,35 @@
 allowBuilds:
   esbuild: true
   sharp: true
-# Wait before accepting new releases
+ignoreScripts: true
+
+# Wait a little before accepting new releases
 minimumReleaseAge: 2880
 
 # Enforce the waiting period
 minimumReleaseAgeStrict: true
 
-# Prevent downgrades in package trust evidence
+# Package trust and provenance
 trustPolicy: no-downgrade
+trustPolicyExclude: []
+trustLockfile: false
 
 # Block exotic transitive dependency sources
 blockExoticSubdeps: true
+
+# Package integrity
+verifyStoreIntegrity: true
+strictStorePkgContentCheck: true
+sideEffectsCache: false
+
+# Dependency version control
+saveExact: true
+lockfile: true
+preferFrozenLockfile: true
+
+# Dependency isolation
+nodeLinker: isolated
+shamefullyHoist: false
 
 minimumReleaseAgeExclude:
   - '@cloudflare/workerd-darwin-64@1.20261207.1'
