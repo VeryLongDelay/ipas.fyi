@@ -2,6 +2,12 @@
 
 AltStore source and release sync tools.
 
+## Website
+
+The site is built with Astro and deployed to Cloudflare Pages. Install dependencies with `pnpm install`, run `pnpm dev` locally, and build with `pnpm build`. The build publishes both the site and the AltStore catalog at `/repo.json`.
+
+The existing Cloudflare Pages project is `ipasfyi` (`ipasfyi.pages.dev`). Its build command is `pnpm build` and its output directory is `dist`. To attach the apex domain, open **Workers & Pages → ipasfyi → Custom domains**, choose **Set up a custom domain**, and enter `ipas.fyi`. Cloudflare will check the zone and guide any required DNS or nameserver changes.
+
 ## Add this source to AltStore
 
 [<img src="https://img.shields.io/badge/Add%20to-AltStore-007aff?style=for-the-badge" alt="Add to AltStore">](altstore://source?url=https%3A%2F%2Fraw.githubusercontent.com%2FVeryLongDelay%2Fipas.fyi%2Fmain%2Frepo.json)
